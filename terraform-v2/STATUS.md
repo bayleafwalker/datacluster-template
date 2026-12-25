@@ -1,6 +1,9 @@
-# Cluster Status
+# Cluster status (historical example)
 
-## ✅ Operational
+This page describes a cluster as it once ran. It is not the state of this template or of any
+current cluster. The versions to start from are in the main [README](../README.md).
+
+## Recorded state
 
 | Component | Value |
 |-----------|-------|
