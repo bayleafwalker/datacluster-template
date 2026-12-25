@@ -1,5 +1,7 @@
 # Documentation Structure
 
+Where the template stands and its next step: [plan.md](plan.md).
+
 This documentation is organized into two main tracks:
 
 ## 🏗️ Infrastructure Documentation
