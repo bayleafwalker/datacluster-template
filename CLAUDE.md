@@ -5,7 +5,7 @@
 Auto-loaded, so the things an agent must not miss live here rather than in
 `AGENTS.md` (which is *not* auto-loaded unless imported).
 
-**Network calls are sandboxed unless escalated.** `gh`, `fj`, `curl`, `kubectl`
+**Network calls are sandboxed unless escalated.** `gh`, `credctl`, `curl`, `kubectl`
 and `git push/fetch/pull` return **exit 0 with empty output and no error** inside
 the agent tool sandbox. An unreachable call and a genuinely empty result look
 identical. Escalate the sandbox on every such call (Claude Code: the Bash
@@ -19,9 +19,10 @@ reviewing. This repo declares any exceptions in `.claude/gates.json`; **absence 
 a declaration means routine**, never the reverse.
 
 **Credentials already exist.** GitHub via `gh` (token in the system *keyring*, not
-`~/.config/gh/hosts.yml`); Forgejo via `fj` (`fj auth list`) plus
-`~/.config/forgejo/workstation-scope-token`. `git push` needs no token handling —
-`~/.gitconfig` wires helpers for both forges. Check a credential’s audience before
+`~/.config/gh/hosts.yml`); Forgejo through the credential broker:
+`credctl forge --help` lists what it does for you, and no token is involved. Do not read
+token files. `git push` needs no token handling — the Git configuration wires helpers
+for both forges. Check a credential’s audience before
 using it.
 
 **Land the work.** A stable diff is not done. Merge to `main` (or the main
